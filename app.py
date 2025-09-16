@@ -2,11 +2,15 @@ import streamlit as st
 import time
 from controllers.load_usuarios import load_usuarios
 from components.cadastro import cadastrar_aluno
+from components.show_alunos import show_alunos
+from components.modal_editar import modal_editar
 
 st.set_page_config("Sistema de Cadastro", layout="wide")
 
-
 st.title("Projeto Streamlit")
+
+if "modal_editar" not in st.session_state:
+  st.session_state.modal_editar = False
 
 if "email" not in st.session_state:
   st.session_state.email = None
@@ -14,7 +18,13 @@ if "email" not in st.session_state:
 if "nome" not in st.session_state:
   st.session_state.nome = None
 
+if st.session_state.modal_editar:
+  get_id_aluno = st.session_state.id_aluno
+  modal_editar(get_id_aluno)
+
+# Função login para fazer acesso ao sistema de cadastro
 def login():
+  # variavel usuarios está armazenando os dados que estão salvos no json
   usuarios = load_usuarios()
 
   email = st.text_input("Email", placeholder="Email")
@@ -53,6 +63,8 @@ def main_page():
     st.subheader("Cadastro")
     if st.button("Abrir Formulário de Cadastro"):
       cadastrar_aluno()
+    
+    show_alunos()
 
   with tabs[2]:
     st.subheader("Logout")
@@ -62,72 +74,3 @@ if st.session_state.email:
   main_page()
 else:
   login()
-
-
-
-# if st.session_state.email:
-#   tabs = st.tabs(["Dashboard", "Cadastro", "Logout"])
-
-#   with tabs[0]:
-#     nome = st.session_state.nome
-#     st.subheader("Dashboard")
-#     st.write(nome)
-
-#   with tabs[1]:
-#     st.subheader("Cadastro")
-
-#   with tabs[2]:
-#     st.subheader("Logout")
-# else:
-# login()
-
-# if "contador" not in st.session_state:
-#   st.session_state.contador = 0
-
-# if st.button("Adicionar"):
-#   st.session_state.contador += 1
-
-# if st.button("Diminuir"):
-#   if st.session_state.contador > 0:
-#     st.session_state.contador -= 1
-
-st.write(st.session_state)
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-# if "contador" not in st.session_state:
-#   st.session_state.contador = 0
-
-
-# # teste = ""
-
-# # if not teste:
-# #   st.error("A variavel está vazia")
-# # else:
-# #   st.success("A variavel tem informação.")
-
-# if st.button("Somar"):
-#   st.session_state.contador += 1
-
-
-# if st.button("Diminuir"):
-#   if st.session_state.contador > 0:
-#     st.session_state.contador -= 1
-
-# st.write(st.session_state.contador)

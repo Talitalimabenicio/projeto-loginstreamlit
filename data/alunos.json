@@ -1,0 +1,10 @@
+[
+    {
+        "id_aluno": 1,
+        "nome_aluno": "naosei",
+        "email_aluno": "naosei@gmail.com",
+        "cpf_aluno": "19203192389",
+        "dataNasc_aluno": "2025-08-13",
+        "telefone_aluno": "82948714261"
+    }
+]
